@@ -2,9 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-<title>Acceso Oficial 🇵🇪</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elige y Continúa 🇵🇪</title>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-H2DNL0SX0P"></script>
@@ -21,15 +20,14 @@ gtag('config', 'G-H2DNL0SX0P');
     margin:0;
     padding:0;
     -webkit-tap-highlight-color:transparent;
-    user-select:none;
 }
 
 html, body{
     width:100%;
     min-height:100%;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    background:#080a0f;
-    color:#fff;
+    background:#07090e;
+    color:#ffffff;
 }
 
 body{
@@ -38,649 +36,373 @@ body{
 }
 
 /* BACKGROUND */
-.video-bg{
-    position:fixed;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center center;
-    z-index:-3;
-    filter:blur(3px);
-    transform:scale(1.05);
-}
-
-.background-fallback{
-    position:fixed;
-    inset:0;
-    z-index:-4;
-    background:
-        radial-gradient(circle at 50% 20%, rgba(255,190,0,.18), transparent 40%),
-        linear-gradient(180deg, rgba(5,7,11,.45), rgba(5,7,11,.96)),
-        url("https://images.unsplash.com/photo-1518893883800-45cd0954574b?q=85&w=1400&auto=format&fit=crop") center/cover no-repeat;
-}
-
-.overlay{
+.bg-layer{
     position:fixed;
     inset:0;
     z-index:-2;
-    background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.60) 45%, rgba(0,0,0,.92) 100%);
+    background:
+        radial-gradient(circle at 50% 18%, rgba(255,196,20,.22), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(217,16,35,.16), transparent 45%),
+        linear-gradient(180deg, #0b0e16 0%, #06080d 100%);
 }
 
-/* PAGE & CARD CONTAINER */
+.bg-grid{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    opacity:.16;
+    background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size:36px 36px;
+    mask-image:radial-gradient(circle at 50% 45%, #000 35%, transparent 85%);
+}
+
+/* LAYOUT */
 .page{
     min-height:100vh;
     width:100%;
     display:flex;
-    justify-content:center;
     align-items:center;
-    padding:15px 12px;
+    justify-content:center;
+    padding:20px 16px;
 }
 
 .card{
-    position:relative;
     width:100%;
-    max-width:390px;
-    padding:18px 16px 16px;
+    max-width:440px;
+    padding:24px 20px 22px;
+    border-radius:26px;
     text-align:center;
-    background: linear-gradient(145deg, rgba(22,25,32,.95), rgba(7,9,13,.98));
-    border:1px solid rgba(255,196,0,.35);
-    border-radius:24px;
-    box-shadow: 0 20px 50px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.1);
-    backdrop-filter:blur(20px);
-    -webkit-backdrop-filter:blur(20px);
+    background:linear-gradient(155deg, rgba(22,26,36,.94), rgba(8,10,15,.98));
+    border:1px solid rgba(255,200,40,.32);
+    box-shadow:0 24px 60px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
 }
 
-/* TOP TOOLBAR INSIDE CARD */
-.card-top-bar{
+/* TOP ROW */
+.top-row{
     display:flex;
+    align-items:center;
     justify-content:space-between;
-    align-items:center;
-    margin-bottom:12px;
+    gap:10px;
+    margin-bottom:20px;
 }
 
-.language-switcher-card{
-    display:flex;
-    gap:5px;
-}
-
-.lang-btn{
-    border:1px solid rgba(255,255,255,.12);
-    background:rgba(255,255,255,.05);
-    color:#858c99;
-    padding:5px 10px;
-    border-radius:8px;
-    font-size:11px;
-    font-weight:800;
-    cursor:pointer;
-    transition:.2s ease;
-}
-
-.lang-btn.active{
-    background:#f5bd20;
-    color:#080808;
-    border-color:#f5bd20;
-    box-shadow: 0 0 10px rgba(245,189,32,.3);
-}
-
-/* AUDIO TOGGLE BUTTON */
-.sound-btn{
-    border:1px solid rgba(255,255,255,.12);
-    background:rgba(255,255,255,.05);
-    color:#858c99;
-    padding:5px 9px;
-    border-radius:8px;
-    font-size:11px;
-    font-weight:800;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    gap:4px;
-    transition:.2s;
-}
-
-.sound-btn.active{
-    color:#2ecc71;
-    border-color:rgba(46,204,113,.4);
-    background:rgba(46,204,113,.1);
-}
-
-/* LIVE ONLINE USERS WIDGET (ONLY ACCENT BADGE) */
-.live-users-badge{
+.flag-pill{
     display:inline-flex;
     align-items:center;
-    justify-content:center;
-    gap:7px;
-    color:#e0e6ed;
-    font-size:11px;
-    font-weight:700;
-    margin-bottom:10px;
-    background:rgba(255,255,255,.05);
-    padding:6px 14px;
-    border-radius:20px;
+    gap:8px;
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,.06);
     border:1px solid rgba(255,255,255,.12);
-}
-
-.live-dot{
-    width:8px;
-    height:8px;
-    background:#2ecc71;
-    border-radius:50%;
-    box-shadow:0 0 10px #2ecc71;
-    animation:pulseDot 1.5s infinite;
-}
-
-@keyframes pulseDot{
-    0%,100%{ opacity:1; transform:scale(1); }
-    50%{ opacity:.35; transform:scale(.7); }
-}
-
-.live-count{
-    color:#2ecc71;
-    font-weight:900;
+    font-size:13px;
+    font-weight:800;
     letter-spacing:.3px;
 }
 
-/* NEW REDESIGNED SECURITY BADGE (SUBTLE GOLDEN SHIELD STYLE) */
-.security-badge-new{
+.lang-switch{
     display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:5px;
-    color:#9ea8b6;
-    font-size:9px;
+    gap:6px;
+}
+
+.lang-btn{
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.05);
+    color:#9aa2b1;
+    padding:6px 10px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.18s ease;
+}
+
+.lang-btn.active{
+    background:#ffc61a;
+    color:#08090c;
+    border-color:#ffc61a;
+}
+
+/* HEADLINE */
+h1{
+    font-size:clamp(26px, 6vw, 32px);
+    line-height:1.15;
+    font-weight:950;
+    letter-spacing:-.5px;
+    margin-bottom:10px;
+}
+
+.accent{
+    color:#ffc61a;
+}
+
+.lead{
+    font-size:15px;
+    line-height:1.45;
+    color:#c5ccd8;
+    margin-bottom:22px;
+}
+
+/* PROMO BLOCK */
+.promo-box{
+    margin-bottom:20px;
+    padding:14px 14px;
+    border-radius:16px;
+    background:rgba(255,198,26,.07);
+    border:1px dashed rgba(255,198,26,.48);
+    transition:.2s ease;
+}
+
+.promo-box.copied{
+    border-style:solid;
+    border-color:#2ecc71;
+    background:rgba(46,204,113,.14);
+}
+
+.promo-label{
+    font-size:11px;
     font-weight:800;
     text-transform:uppercase;
-    letter-spacing:.5px;
-    margin-bottom:12px;
-    background:rgba(255,196,0,.04);
-    padding:3px 10px;
-    border-radius:6px;
-    border:1px solid rgba(255,196,0,.15);
-}
-
-.security-icon{
-    font-size:10px;
-    opacity:.85;
-}
-
-/* HEADINGS */
-h1{
-    font-size:22px;
-    line-height:1.25;
-    font-weight:900;
-    letter-spacing:-.4px;
+    letter-spacing:.8px;
+    color:#b5bcc9;
     margin-bottom:8px;
 }
 
-.highlight{ 
-    color:#ffc52b; 
-    text-shadow: 0 0 12px rgba(255,197,43,.3);
-}
-
-.subtitle{
-    max-width:320px;
-    margin:0 auto 12px;
-    color:#b1b7c2;
-    font-size:12px;
-    line-height:1.45;
-}
-
-/* PAYMENT METHODS GRID */
-.payment-title{
-    margin:0 0 8px;
-    color:#8a919e;
-    font-size:9.5px;
-    font-weight:800;
-    text-transform:uppercase;
-    letter-spacing:.5px;
-}
-
-.payment-methods{
-    display:grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap:6px;
-    margin-bottom:12px;
-}
-
-.payment-card{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    padding:7px 4px;
-    border-radius:10px;
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(255,255,255,.08);
-    transition:.2s;
-}
-
-.payment-card:hover{
-    border-color:rgba(255,196,0,.3);
-    background:rgba(255,255,255,.05);
-}
-
-.payment-logo{
-    width:26px;
-    height:26px;
+.promo-bar{
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:6px;
-    font-size:10px;
-    font-weight:950;
-    margin-bottom:4px;
-}
-
-.yape-logo{ background:#742cff; color:#fff; }
-.card-logo{ background:#2557d6; color:#fff; }
-.crypto-logo{ background:#f39c12; color:#fff; }
-
-.payment-name{
-    font-size:10px;
-    font-weight:800;
-    color:#d7dbe2;
-}
-
-/* PROMO BOX */
-.promo-box{
-    margin-bottom:14px;
-    padding:10px;
-    border-radius:12px;
-    background: linear-gradient(135deg, rgba(255,193,7,.09), rgba(255,193,7,.02));
-    border:1px dashed rgba(255,193,7,.4);
-    transition:.3s ease;
-}
-
-.promo-box.copied-glow{
-    border-color:#2ecc71;
-    background:rgba(46,204,113,.12);
-}
-
-.promo-title{
-    margin-bottom:6px;
-    color:#8d94a1;
-    font-size:9.5px;
-    font-weight:800;
-    text-transform:uppercase;
-}
-
-.promo-row{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
+    gap:12px;
+    flex-wrap:wrap;
 }
 
 .promo-code{
-    color:#ffd13a;
-    font-size:17px;
+    font-size:22px;
     font-weight:950;
-    letter-spacing:1.5px;
+    letter-spacing:2px;
+    color:#ffd23f;
 }
 
 .copy-btn{
-    border:1px solid rgba(255,207,54,.5);
-    background:rgba(255,193,7,.15);
-    color:#ffd13a;
-    border-radius:7px;
-    padding:5px 9px;
-    font-size:9.5px;
+    border:1px solid rgba(255,210,63,.55);
+    background:rgba(255,210,63,.16);
+    color:#ffd23f;
+    padding:8px 14px;
+    border-radius:10px;
+    font-size:13px;
     font-weight:900;
     cursor:pointer;
-    transition:.15s;
+    transition:.15s ease;
 }
 
-.copy-btn:active{ transform:scale(.92); }
-
-/* CTA BUTTON WITH PULSE GLOW */
-.cta-btn-wrapper{
-    position:relative;
-    width:100%;
+.copy-btn:hover{
+    background:rgba(255,210,63,.26);
 }
 
+.copy-btn:active{
+    transform:scale(.96);
+}
+
+/* BIG CTA BUTTON */
 .cta-btn{
-    position:relative;
-    overflow:hidden;
-    width:100%;
-    min-height:52px;
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:13px;
-    background: linear-gradient(180deg, #ffd633 0%, #f1aa00 100%);
-    color:#080808;
+    width:100%;
+    min-height:64px;
+    padding:16px 20px;
+    border-radius:16px;
     text-decoration:none;
-    font-size:15px;
+    font-size:clamp(16px, 4vw, 18px);
     font-weight:950;
-    box-shadow: 0 10px 25px rgba(245,174,0,.3), inset 0 1px 0 rgba(255,255,255,.5);
-    animation: ctaPulse 2.2s infinite;
-    transition:.18s;
+    letter-spacing:.3px;
+    color:#07080b;
+    background:linear-gradient(180deg, #ffe055 0%, #f5ab00 100%);
+    box-shadow:0 14px 32px rgba(245,171,0,.35), inset 0 1px 0 rgba(255,255,255,.55);
+    transition:.18s ease;
 }
 
-@keyframes ctaPulse{
-    0%, 100% { box-shadow: 0 10px 25px rgba(245,174,0,.3); transform: scale(1); }
-    50% { box-shadow: 0 12px 30px rgba(245,174,0,.6); transform: scale(1.015); }
+.cta-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 18px 36px rgba(245,171,0,.48), inset 0 1px 0 rgba(255,255,255,.65);
 }
 
-.cta-btn:active{ transform:scale(.98); }
-
-.cta-btn::after{
-    content:"";
-    position:absolute;
-    top:0; left:-120%;
-    width:55%; height:100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
-    transform:skewX(-20deg);
-    animation:buttonShine 3.2s infinite;
-}
-
-@keyframes buttonShine{
-    0%,55%{ left:-120%; }
-    100%{ left:150%; }
+.cta-btn:active{
+    transform:scale(.98);
 }
 
 /* FOOTER */
 .footer{
-    margin-top:12px;
-    color:#525964;
-    font-size:8.5px;
-    line-height:1.3;
+    margin-top:16px;
+    font-size:11px;
+    color:#6f7785;
+}
+
+@media (min-width:768px){
+    .card{
+        max-width:480px;
+        padding:30px 28px 26px;
+    }
+    .cta-btn{
+        min-height:70px;
+    }
 }
 </style>
 </head>
-
 <body>
 
-<div class="background-fallback"></div>
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
 
-<video class="video-bg" autoplay muted loop playsinline webkit-playsinline>
-    <source src="video.mp4" type="video/mp4">
-</video>
-
-<div class="overlay"></div>
-
-<div class="page">
-    <div class="card">
-
-        <!-- CARD TOP BAR (LANG & SOUND) -->
-        <div class="card-top-bar">
-            <div class="language-switcher-card">
-                <button class="lang-btn" id="langES" type="button">🇵🇪 ES</button>
-                <button class="lang-btn" id="langEN" type="button">🌐 EN</button>
+<main class="page">
+    <section class="card">
+        <div class="top-row">
+            <div class="flag-pill">
+                <span>🇵🇪</span>
+                <span id="regionLabel">PERÚ</span>
             </div>
-            <button class="sound-btn" id="soundBtn" type="button">
-                <span id="soundIcon">🔇</span> <span id="soundText">Sound</span>
-            </button>
-        </div>
 
-        <!-- LIVE ONLINE USERS WIDGET -->
-        <div class="live-users-badge">
-            <span class="live-dot"></span>
-            <span id="liveTextPrefix">Ahora probando su suerte:</span>
-            <span class="live-count" id="onlineCounter">2,643</span>
-        </div>
-
-        <!-- REDESIGN: REFINED SECURITY BADGE (NO DOT) -->
-        <div>
-            <div class="security-badge-new">
-                <span class="security-icon">🛡️️</span>
-                <span id="securityText">SERVIDOR SEGURO | SSL 256-BIT</span>
+            <div class="lang-switch">
+                <button class="lang-btn" id="btnES" type="button">ES</button>
+                <button class="lang-btn" id="btnEN" type="button">EN</button>
             </div>
         </div>
 
-        <!-- TITLE -->
-        <h1 id="headline">
-            ¿Listo para <span class="highlight">probar tu suerte</span> hoy?
-        </h1>
+        <h1 id="headline">¿Quién gana? <span class="accent">Elige tu jugada</span></h1>
+        <p class="lead" id="leadText">Toma tu elección y continúa ahora.</p>
 
-        <!-- SUBTITLE -->
-        <p class="subtitle" id="subtitle">
-            Ingresa a la plataforma oficial, accede a la mejor experiencia de entretenimiento y reclama tu bono.
-        </p>
-
-        <!-- PAYMENTS -->
-        <div class="payment-title" id="paymentTitle">Métodos de pago e ingreso</div>
-
-        <div class="payment-methods">
-            <div class="payment-card">
-                <div class="payment-logo card-logo">💳</div>
-                <div class="payment-name">Visa / MC</div>
-            </div>
-            <div class="payment-card">
-                <div class="payment-logo crypto-logo">₿</div>
-                <div class="payment-name">Crypto</div>
-            </div>
-            <div class="payment-card">
-                <div class="payment-logo yape-logo">Y</div>
-                <div class="payment-name">Yape / Plin</div>
-            </div>
-        </div>
-
-        <!-- PROMO -->
         <div class="promo-box" id="promoBox">
-            <div class="promo-title" id="promoTitle">🎁 Código promocional de acceso</div>
-            <div class="promo-row">
-                <div class="promo-code">GANASOLES</div>
-                <button class="copy-btn" id="copyBtn" type="button">📋 Copiar</button>
+            <div class="promo-label" id="promoLabel">Código promocional</div>
+            <div class="promo-bar">
+                <span class="promo-code" id="promoCodeText">GS2026</span>
+                <button class="copy-btn" id="copyBtn" type="button">Copiar</button>
             </div>
         </div>
 
-        <!-- CTA BUTTON -->
-        <div class="cta-btn-wrapper">
-            <a id="ctaButton" class="cta-btn" href="#">
-                <span id="ctaText">ENTRAR Y EMPEZAR AHORA ➔</span>
-            </a>
-        </div>
+        <a class="cta-btn" id="ctaBtn" href="https://r1wovcg.com/betting?p=d8ut">
+            <span id="ctaText">ELIGE QUIÉN GANA Y CONTINÚA ➔</span>
+        </a>
 
-        <!-- FOOTER -->
-        <div class="footer" id="footerText">
-            Solo para mayores de 18 años (+18). Juega con responsabilidad.
-        </div>
-
-    </div>
-</div>
+        <div class="footer" id="footerText">+18 • Juega con responsabilidad</div>
+    </section>
+</main>
 
 <script>
-const OFFER_LINK = "https://w-one477.com/v3/aviator-fire?p=349u";
-const PROMO_CODE = "GANASOLES";
+const OFFER_URL = "https://r1wovcg.com/betting?p=d8ut";
+const PROMO_CODE = "GS2026";
 
-let currentLanguage = "es";
-let soundEnabled = false;
-
-// Audio Synth via Web Audio API
-const AudioContext = window.AudioContext || window.webkitAudioContext;
-let audioCtx = null;
-
-function playClickSound() {
-    if (!soundEnabled) return;
-    try {
-        if (!audioCtx) audioCtx = new AudioContext();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.08);
-    } catch(e) {}
-}
-
-const translations = {
+const I18N = {
     es: {
-        livePrefix: "Ahora probando su suerte:",
-        security: "SERVIDOR SEGURO | SSL 256-BIT",
-        headline: '¿Listo para <span class="highlight">probar tu suerte</span> hoy?',
-        subtitle: "Ingresa a la plataforma oficial, accede a la mejor experiencia de entretenimiento y reclama tu bono.",
-        paymentTitle: "Métodos de pago e ingreso",
-        promo: "🎁 Código promocional de acceso",
-        copy: "📋 Copiar",
-        copied: "✓ ¡Copiado!",
-        cta: "ENTRAR Y EMPEZAR AHORA ➔",
-        footer: "Solo para mayores de 18 años (+18). Juega con responsabilidad."
+        region: "PERÚ",
+        headline: '¿Quién gana? <span class="accent">Elige tu jugada</span>',
+        lead: "Toma tu elección y continúa ahora.",
+        promoLabel: "Código promocional",
+        copy: "Copiar",
+        copied: "¡Copiado!",
+        cta: "ELIGE QUIÉN GANA Y CONTINÚA ➔",
+        footer: "+18 • Juega con responsabilidad"
     },
     en: {
-        livePrefix: "Currently trying their luck:",
-        security: "SECURE SERVER | 256-BIT SSL",
-        headline: 'Ready to <span class="highlight">try your luck</span> today?',
-        subtitle: "Access the official platform, enjoy the best entertainment experience and claim your bonus.",
-        paymentTitle: "Payment & Entry Methods",
-        promo: "🎁 Official Promo Code",
-        copy: "📋 Copy",
-        copied: "✓ Copied!",
-        cta: "ENTER & START NOW ➔",
-        footer: "For 18+ only. Please play responsibly."
+        region: "PERÚ • GLOBAL",
+        headline: 'Who wins? <span class="accent">Pick your move</span>',
+        lead: "Make your pick and continue now.",
+        promoLabel: "Promo code",
+        copy: "Copy",
+        copied: "Copied!",
+        cta: "PICK THE WINNER & CONTINUE ➔",
+        footer: "18+ • Play responsibly"
     }
 };
 
-// UI Elements
-const langES = document.getElementById("langES");
-const langEN = document.getElementById("langEN");
-const soundBtn = document.getElementById("soundBtn");
-const soundIcon = document.getElementById("soundIcon");
-const liveTextPrefix = document.getElementById("liveTextPrefix");
-const onlineCounter = document.getElementById("onlineCounter");
-const securityText = document.getElementById("securityText");
+let lang = "es";
+
+const btnES = document.getElementById("btnES");
+const btnEN = document.getElementById("btnEN");
+const regionLabel = document.getElementById("regionLabel");
 const headline = document.getElementById("headline");
-const subtitle = document.getElementById("subtitle");
-const paymentTitle = document.getElementById("paymentTitle");
-const promoTitle = document.getElementById("promoTitle");
+const leadText = document.getElementById("leadText");
+const promoLabel = document.getElementById("promoLabel");
+const promoCodeText = document.getElementById("promoCodeText");
 const promoBox = document.getElementById("promoBox");
 const copyBtn = document.getElementById("copyBtn");
+const ctaBtn = document.getElementById("ctaBtn");
 const ctaText = document.getElementById("ctaText");
 const footerText = document.getElementById("footerText");
-const ctaButton = document.getElementById("ctaButton");
 
-function setLanguage(language){
-    currentLanguage = language;
-    const t = translations[language];
+promoCodeText.textContent = PROMO_CODE;
+ctaBtn.href = OFFER_URL;
 
-    liveTextPrefix.textContent = t.livePrefix;
-    securityText.textContent = t.security;
+function applyLang(nextLang){
+    lang = nextLang;
+    const t = I18N[nextLang];
+    document.documentElement.lang = nextLang;
+
+    regionLabel.textContent = t.region;
     headline.innerHTML = t.headline;
-    subtitle.textContent = t.subtitle;
-    paymentTitle.textContent = t.paymentTitle;
-    promoTitle.textContent = t.promo;
+    leadText.textContent = t.lead;
+    promoLabel.textContent = t.promoLabel;
     copyBtn.textContent = t.copy;
     ctaText.textContent = t.cta;
     footerText.textContent = t.footer;
 
-    if(language === "es"){
-        langES.classList.add("active");
-        langEN.classList.remove("active");
-        document.documentElement.lang = "es";
-    } else {
-        langEN.classList.add("active");
-        langES.classList.remove("active");
-        document.documentElement.lang = "en";
-    }
+    btnES.classList.toggle("active", nextLang === "es");
+    btnEN.classList.toggle("active", nextLang === "en");
 }
 
-// 1. AUTOMATIC BROWSER LANGUAGE DETECTION
-function detectUserLanguage() {
-    const userLang = (navigator.language || navigator.userLanguage || "es").toLowerCase();
-    if (userLang.startsWith("es")) {
-        setLanguage("es");
-    } else {
-        setLanguage("en");
-    }
-}
+const browserLang = (navigator.language || "es").toLowerCase();
+applyLang(browserLang.startsWith("es") ? "es" : "en");
 
-// 2. DYNAMIC LIVE COUNTER ALGORITHM
-let currentOnline = 2643;
-let isIncreasingPhase = true;
-let phaseTicks = 0;
+btnES.addEventListener("click", () => applyLang("es"));
+btnEN.addEventListener("click", () => applyLang("en"));
 
-function updateCounterDisplay() {
-    onlineCounter.textContent = currentOnline.toLocaleString('en-US');
-}
-
-setInterval(() => {
-    phaseTicks++;
-
-    if (isIncreasingPhase) {
-        const delta = Math.floor(Math.random() * (16 - 4 + 1)) + 4;
-        currentOnline += delta;
-        
-        if (phaseTicks >= 12) {
-            isIncreasingPhase = false;
-            phaseTicks = 0;
-        }
-    } else {
-        const delta = Math.floor(Math.random() * (16 - 3 + 1)) + 3;
-        currentOnline -= delta;
-        
-        if (phaseTicks >= 5) {
-            isIncreasingPhase = true;
-            phaseTicks = 0;
-        }
-    }
-
-    updateCounterDisplay();
-}, 5000);
-
-// Event Listeners
-langES.addEventListener("click", () => { playClickSound(); setLanguage("es"); });
-langEN.addEventListener("click", () => { playClickSound(); setLanguage("en"); });
-
-soundBtn.addEventListener("click", () => {
-    soundEnabled = !soundEnabled;
-    if(soundEnabled) {
-        soundBtn.classList.add("active");
-        soundIcon.textContent = "🔊";
-        playClickSound();
-    } else {
-        soundBtn.classList.remove("active");
-        soundIcon.textContent = "🔇";
-    }
-});
-
-copyBtn.addEventListener("click", async function(){
-    playClickSound();
+copyBtn.addEventListener("click", async () => {
     try {
         await navigator.clipboard.writeText(PROMO_CODE);
-    } catch(error) {
-        const textarea = document.createElement("textarea");
-        textarea.value = PROMO_CODE;
-        document.body.appendChild(textarea);
-        textarea.select();
+    } catch (_) {
+        const area = document.createElement("textarea");
+        area.value = PROMO_CODE;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
         document.execCommand("copy");
-        textarea.remove();
+        area.remove();
     }
-    
-    promoBox.classList.add("copied-glow");
-    copyBtn.textContent = translations[currentLanguage].copied;
-    
-    setTimeout(() => { 
-        copyBtn.textContent = translations[currentLanguage].copy;
-        promoBox.classList.remove("copied-glow");
-    }, 1600);
+
+    promoBox.classList.add("copied");
+    copyBtn.textContent = I18N[lang].copied;
+
+    setTimeout(() => {
+        promoBox.classList.remove("copied");
+        copyBtn.textContent = I18N[lang].copy;
+    }, 1500);
 });
 
-ctaButton.href = OFFER_LINK;
-ctaButton.addEventListener("click", function(e){
+ctaBtn.addEventListener("click", (e) => {
     e.preventDefault();
-    playClickSound();
-    
-    if(typeof gtag === "function"){
+    let redirected = false;
+    const go = () => {
+        if (!redirected) {
+            redirected = true;
+            window.location.href = OFFER_URL;
+        }
+    };
+
+    if (typeof gtag === "function") {
         gtag("event", "continue_click", {
             event_category: "CTA",
-            event_label: "Old Accounts Landing Page",
-            language: currentLanguage
+            event_label: "socialsphereonline_landing",
+            language: lang,
+            event_callback: go
         });
+        setTimeout(go, 400);
+    } else {
+        go();
     }
-    
-    setTimeout(() => { window.location.href = OFFER_LINK; }, 200);
 });
-
-// Initializations
-detectUserLanguage();
-updateCounterDisplay();
 </script>
-
 </body>
 </html>
